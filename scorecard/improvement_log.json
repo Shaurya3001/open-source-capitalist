@@ -1,0 +1,21 @@
+{
+  "_doc": "Typed lessons extracted from every resolved prediction. Written by the post-mortem skill. Read by ideate, draft, and council at stage start. Never delete entries — mark superseded lessons with 'superseded_by'.",
+  "_schema": {
+    "lesson_id":           "L-YYYY-MM-DD-N (auto-assigned)",
+    "date_resolved":       "ISO date when prediction resolved",
+    "prediction_id":       "P-YYYY-MM-DD-N from predictions.json",
+    "outcome":             "hit | miss | void",
+    "stated_confidence":   "float 0.0-1.0",
+    "brier_contribution":  "(stated_confidence - outcome_int)^2",
+    "domain":              "public | private | policy | bridge",
+    "tags":                ["macro","fed","rates","vc","semi","energy", "..."],
+    "horizon_days":        "int — how far out the prediction was",
+    "what_worked":         "what research signal or reasoning held up",
+    "what_failed":         "what was missed or over-weighted",
+    "signal_missed":       "specific signal name or null",
+    "confidence_bias":     "over | under | calibrated",
+    "adjustment_rule":     "one-sentence rule for future calls of this type",
+    "superseded_by":       "lesson_id or null"
+  },
+  "lessons": []
+}
