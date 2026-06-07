@@ -1,0 +1,16 @@
+{
+  "dry_run": true,
+  "publication_name": "Open Source Capitalist",
+  "from_address_env": "SMTP_USER",
+  "substack_post_email_env": "SUBSTACK_POST_EMAIL",
+  "smtp": {
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "starttls": true,
+    "user_env": "SMTP_USER",
+    "password_env": "SMTP_APP_PASSWORD"
+  },
+  "disclaimer": "Not investment advice. My own views, not those of any client. This post was researched and drafted by an AI system, graded by an AI council, and approved by a human (me) before publishing. I may hold positions in assets discussed; specific holdings are disclosed inline where relevant.",
+  "html_allowed_tags": ["h1", "h2", "h3", "p", "b", "i", "em", "strong", "a", "ul", "ol", "li", "blockquote", "img"],
+  "notes": "dry_run=true writes outbox.eml and never sends. Flip to false only after the first-run ritual in tasks/todo.md is complete AND you have empirically confirmed your publication's email-to-post behavior."
+}

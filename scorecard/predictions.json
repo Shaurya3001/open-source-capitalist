@@ -1,0 +1,16 @@
+{
+  "_schema": {
+    "id": "P-YYYY-MM-DD-N",
+    "claim": "human-readable summary",
+    "domain": "public | private",
+    "prior": "base rate + source",
+    "prediction": "ONE falsifiable proposition",
+    "horizon": "YYYY-MM-DD",
+    "confidence": "0.0-1.0",
+    "kill_criteria": "what would make this wrong",
+    "post": "published/<date>/",
+    "resolution": "pending | hit | miss | void",
+    "resolved_evidence": "url (filled at resolution)"
+  },
+  "predictions": []
+}

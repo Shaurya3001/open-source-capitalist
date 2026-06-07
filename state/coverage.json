@@ -1,0 +1,4 @@
+{
+  "_doc": "Rolling anti-repeat log. ideate reads the last ~14 days to avoid repetition. Updated by publish on a successful send.",
+  "covered": []
+}

@@ -1,0 +1,18 @@
+{
+  "build_run": {
+    "when": "weekdays 06:30 America/New_York",
+    "command": "python orchestrator.py --date today",
+    "behavior": "runs ideate -> queue autonomously, STOPS at the human gate, then notifies. Never sends.",
+    "mechanism": "Windows Task Scheduler (not cron). See tasks/todo.md first-run ritual."
+  },
+  "resolve_run": {
+    "when": "weekdays 17:00 America/New_York",
+    "command": "python orchestrator.py --resolve-scorecard",
+    "behavior": "grades matured predictions, regenerates scorecard/scorecard.md. Safe to automate (no publishing)."
+  },
+  "send": {
+    "when": "human-only",
+    "command": "python scripts/send_post.py --date <date> --live",
+    "behavior": "the ONLY publishing action; requires a human, --live, and an APPROVED.token."
+  }
+}

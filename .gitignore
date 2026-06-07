@@ -1,0 +1,25 @@
+# Secrets — never tracked
+secrets/.env
+*.env
+!secrets/.env.example
+
+# Working state (regenerable / per-run) — not source
+research/
+drafts/
+queue/
+state/run-*.json
+
+# Keep the public, auditable record:
+#   published/   -> tracked
+#   scorecard/   -> tracked
+#   state/coverage.json -> tracked
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+Thumbs.db
+.DS_Store

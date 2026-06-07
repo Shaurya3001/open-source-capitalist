@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/citation_binding_check.py",
+            "comment": "If a draft.md was written, verify every [Sn] marker and number binds to the claims-ledger."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/pre_publish_gate.py",
+            "comment": "Block any invocation of scripts/send_post.py that lacks --live + a matching APPROVED.token, fails the disclaimer/ledger/blocklist checks."
+          }
+        ]
+      }
+    ],
+    "PreCommit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/pre_commit_secret_scan.py"
+          }
+        ]
+      }
+    ]
+  },
+  "_notes": "PreCommit is enforced via a git pre-commit hook too (see scripts/install_hooks). The settings entry documents intent; the real gate is the git hook + the send-gate in pre_publish_gate.py. Agent has NO email/SMTP tool — sending is only possible by a human running scripts/send_post.py --live."
+}
