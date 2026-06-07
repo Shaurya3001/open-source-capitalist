@@ -19,6 +19,8 @@ PATTERNS = [
     re.compile(r"SMTP_(USER|PASS|APP_PASSWORD)\s*=", re.I),
     re.compile(r"SUBSTACK_POST_EMAIL\s*=", re.I),
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
+    re.compile(r"sk-ant-[a-zA-Z0-9\-_]{20,}"),            # Anthropic API key
+    re.compile(r"ANTHROPIC_API_KEY\s*=\s*sk-"),            # key assignment with value
 ]
 
 ALLOWLIST_SUFFIXES = (".example",)
@@ -26,18 +28,20 @@ ALLOWLIST_PATHS = {".claude/hooks/pre_commit_secret_scan.py"}
 
 
 def staged_files() -> list[str]:
-    out = subprocess.run(
+    result = subprocess.run(
         ["git", "diff", "--cached", "--name-only"],
-        cwd=ROOT, capture_output=True, text=True, check=False,
-    ).stdout
+        cwd=ROOT, capture_output=True, check=False,
+    )
+    out = result.stdout.decode("utf-8", errors="replace")
     return [l.strip() for l in out.splitlines() if l.strip()]
 
 
 def staged_added(path: str) -> str:
-    out = subprocess.run(
+    result = subprocess.run(
         ["git", "diff", "--cached", "-U0", "--", path],
-        cwd=ROOT, capture_output=True, text=True, check=False,
-    ).stdout
+        cwd=ROOT, capture_output=True, check=False,
+    )
+    out = result.stdout.decode("utf-8", errors="replace")
     return "\n".join(l for l in out.splitlines()
                      if l.startswith("+") and not l.startswith("+++"))
 
